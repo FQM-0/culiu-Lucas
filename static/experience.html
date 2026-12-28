@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上手草原 · 体验厅 · 草原帝国</title>
+  <meta name="description" content="草原帝国数字博物馆体验厅：拉弓射箭、草原围猎、亲手搭建毡帐、跟着畜群走完四季。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/experience.css">
+</head>
+<body class="chapter-body">
+  <div class="scroll-progress"></div>
+  <div class="veil" aria-hidden="true"><span>草原帝国</span></div>
+
+  <header class="site-head">
+    <a class="brand" href="index.html">
+      <strong>草原帝国</strong>
+      <span>Steppe Empires</span>
+    </a>
+    <span class="head-note">1206 — 1368</span>
+    <a class="hall-link" href="hall.html">展厅平面图</a>
+  </header>
+
+  <main class="page page--chapter exp-page">
+    <header class="page-head">
+      <div class="container">
+        <span class="label">展厅四 · Hands On</span>
+        <h1>上手草原</h1>
+        <p class="sub">
+          地图告诉你帝国到了哪里，这里告诉你人怎么活。拉一次弓，围一回猎，搭一顶毡帐，再跟着畜群走完四季。四个互动，都可以反复重来。
+        </p>
+        <span class="num">IV</span>
+      </div>
+    </header>
+
+    <nav class="exp-jump" aria-label="体验项目">
+      <div class="container exp-jump__inner">
+        <a href="#archery"><span>01</span>骑射</a>
+        <a href="#hunt"><span>02</span>围猎</a>
+        <a href="#ger"><span>03</span>搭毡帐</a>
+        <a href="#migration"><span>04</span>四季迁徙</a>
+      </div>
+    </nav>
+
+    <!-- 01 骑射 -->
+    <section class="section exp-section" id="archery">
+      <div class="container">
+        <div class="exp-intro">
+          <div>
+            <span class="label">体验一 · 骑射</span>
+            <h2>拉弓，放箭</h2>
+          </div>
+          <p class="exp-desc">
+            移动准星瞄准，按住蓄力，松手放箭。蓄得越满，箭越远；侧风会把箭推偏。五箭一轮，看看你能拿到什么评定。
+          </p>
+        </div>
+
+        <div class="exp-layout">
+          <div class="exp-canvas-wrap">
+            <canvas id="archery-canvas" width="1000" height="560" role="img" aria-label="黄昏草原上的射箭场：拖拽准星瞄准，按住蓄力，松手放箭"></canvas>
+            <div class="exp-hud">
+              <div class="hud-item"><span class="k">箭</span><span class="v" id="ar-arrows">5</span></div>
+              <div class="hud-item"><span class="k">环数</span><span class="v" id="ar-score">0</span></div>
+              <div class="hud-item"><span class="k">风</span><span class="v" id="ar-wind">—</span></div>
+            </div>
+            <div class="exp-flash" id="ar-msg">按住蓄力 · 松手放箭</div>
+          </div>
+
+          <aside class="exp-aside">
+            <h3>骑射三要</h3>
+            <ol class="exp-notes">
+              <li><strong>稳</strong><span>双脚分开，重心压在前脚，马背上也是如此。</span></li>
+              <li><strong>满</strong><span>弓拉满至下颌再撒放，半开的弓没有力。</span></li>
+              <li><strong>风</strong><span>侧风推箭，瞄的时候要向迎风一侧让一点。</span></li>
+            </ol>
+            <div class="exp-result" id="ar-result" hidden></div>
+            <button type="button" class="btn" id="ar-reset">重新开弓</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 围猎 -->
+    <section class="section exp-section" id="hunt">
+      <div class="container">
+        <div class="exp-intro">
+          <div>
+            <span class="label">体验二 · 围猎</span>
+            <h2>草原围猎</h2>
+          </div>
+          <p class="exp-desc">
+            十二支箭，四十秒。鹿、兔、雁各有分值；遇到身上有斑点的幼兽，请把箭收回来——大札撒禁止猎杀幼兽与孕兽。
+          </p>
+        </div>
+
+        <div class="exp-layout">
+          <div class="exp-canvas-wrap">
+            <canvas id="hunt-canvas" width="1000" height="520" role="img" aria-label="草原围猎场：点击奔跑的鹿、兔、雁射箭得分，不要射幼兽"></canvas>
+            <div class="exp-hud">
+              <div class="hud-item"><span class="k">箭</span><span class="v" id="hunt-arrows">12</span></div>
+              <div class="hud-item"><span class="k">时间</span><span class="v" id="hunt-time">40</span></div>
+              <div class="hud-item"><span class="k">得分</span><span class="v" id="hunt-score">0</span></div>
+            </div>
+            <div class="exp-flash" id="hunt-msg">点击猎物即可放箭</div>
+            <div class="exp-overlay" id="hunt-overlay">
+              <h3>进入围场</h3>
+              <p>十二支箭，四十秒。鹿 12 分，雁 8 分，野兔 6 分；射中幼兽扣 10 分。</p>
+              <button type="button" class="btn btn--solid" id="hunt-start">开始围猎</button>
+            </div>
+          </div>
+
+          <aside class="exp-aside">
+            <h3>围猎的规矩</h3>
+            <ol class="exp-notes">
+              <li><strong>围</strong><span>先由骑手远远合围，把兽群赶向预设的猎场。</span></li>
+              <li><strong>放</strong><span>围而不尽，放走一部分，来年才有兽可猎。</span></li>
+              <li><strong>禁</strong><span>幼兽、孕兽不射；春季围猎常被禁止。</span></li>
+            </ol>
+            <p class="exp-source">
+              围猎既是演武，也是补给。成吉思汗的札撒把狩猎季节、猎物分配与禁猎对象写进了法令。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 搭毡帐 -->
+    <section class="section exp-section" id="ger">
+      <div class="container">
+        <div class="exp-intro">
+          <div>
+            <span class="label">体验三 · 手艺</span>
+            <h2>搭一顶毡帐</h2>
+          </div>
+          <p class="exp-desc">
+            木架、毛毡、马鬃绳，两小时就能立起一个家。按真实的搭建顺序点选构件——顺序错了，顶圈会塌下来。
+          </p>
+        </div>
+
+        <div class="exp-layout exp-layout--ger">
+          <div class="ger-stage">
+            <svg class="ger-svg" viewBox="0 0 420 320" role="img" aria-label="毡帐结构示意图：地基、墙架、顶圈、椽木、毛毡与绳索">
+              <defs>
+                <clipPath id="gerWallClip">
+                  <path d="M74 258 Q210 286 346 258 L338 202 Q210 226 82 202 Z"/>
+                </clipPath>
+                <linearGradient id="gerFeltGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="rgba(236,230,215,0.26)"/>
+                  <stop offset="1" stop-color="rgba(236,230,215,0.06)"/>
+                </linearGradient>
+                <linearGradient id="gerWallGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="rgba(176,140,88,0.22)"/>
+                  <stop offset="1" stop-color="rgba(120,92,52,0.06)"/>
+                </linearGradient>
+              </defs>
+
+              <g aria-hidden="true">
+                <ellipse cx="210" cy="266" rx="152" ry="22" fill="rgba(0,0,0,0.28)"/>
+                <line x1="24" y1="266" x2="396" y2="266" stroke="rgba(201,169,97,0.16)" stroke-dasharray="3 6"/>
+                <path d="M42 276 l6 -9 M56 278 l5 -7 M358 278 l6 -9 M372 276 l5 -7" stroke="rgba(201,169,97,0.2)" stroke-width="1"/>
+              </g>
+
+              <g class="ger-part" id="ger-base">
+                <ellipse cx="210" cy="262" rx="140" ry="22" fill="rgba(201,169,97,0.05)" stroke="rgba(201,169,97,0.38)" stroke-width="1" stroke-dasharray="4 6"/>
+                <ellipse cx="210" cy="262" rx="120" ry="16" fill="none" stroke="rgba(201,169,97,0.16)"/>
+                <text x="210" y="296" text-anchor="middle" class="ger-label">地基 · 直径约 5 米</text>
+              </g>
+
+              <g class="ger-part" id="ger-khana">
+                <path d="M74 258 Q210 286 346 258 L338 202 Q210 226 82 202 Z" fill="url(#gerWallGrad)" stroke="rgba(196,160,104,0.6)" stroke-width="1.4"/>
+                <g id="ger-lattice" clip-path="url(#gerWallClip)"></g>
+                <text x="94" y="240" class="ger-label">哈那 · 墙架</text>
+              </g>
+
+              <g class="ger-part" id="ger-felt">
+                <path d="M82 202 Q210 228 338 202 L268 158 Q210 146 152 158 Z" fill="url(#gerFeltGrad)" stroke="rgba(236,230,215,0.4)" stroke-width="1.2"/>
+                <path d="M74 258 Q210 286 346 258 L338 202 Q210 228 82 202 Z" fill="rgba(236,230,215,0.09)" stroke="rgba(236,230,215,0.3)" stroke-width="1.2"/>
+                <text x="298" y="182" class="ger-label">毛毡 · 两层</text>
+              </g>
+
+              <g class="ger-part" id="ger-door">
+                <path d="M186 258 L186 216 Q210 206 234 216 L234 258" fill="rgba(18,22,18,0.92)" stroke="rgba(230,204,148,0.72)" stroke-width="1.6"/>
+                <path d="M210 210 L210 258" stroke="rgba(230,204,148,0.36)"/>
+                <circle cx="222" cy="238" r="1.6" fill="#c9a961"/>
+                <text x="244" y="242" class="ger-label">门 · 朝南</text>
+              </g>
+
+              <g class="ger-part" id="ger-toono">
+                <ellipse cx="210" cy="122" rx="32" ry="12" fill="#0d120e" stroke="rgba(230,204,148,0.78)" stroke-width="1.6"/>
+                <ellipse cx="210" cy="122" rx="21" ry="7.5" fill="none" stroke="rgba(230,204,148,0.4)"/>
+                <text x="250" y="118" class="ger-label">陶脑 · 顶圈</text>
+              </g>
+
+              <g class="ger-part" id="ger-uni">
+                <text x="330" y="162" class="ger-label">乌尼 · 椽</text>
+              </g>
+
+              <g class="ger-part" id="ger-ropes">
+                <path d="M78 244 Q210 272 342 244" fill="none" stroke="rgba(142,116,56,0.85)" stroke-width="1.4"/>
+                <path d="M80 220 Q210 248 340 220" fill="none" stroke="rgba(142,116,56,0.85)" stroke-width="1.4"/>
+                <path d="M210 122 L210 96" stroke="rgba(230,204,148,0.7)" stroke-width="1.2"/>
+                <path d="M204 96 L210 82 L216 96" fill="none" stroke="rgba(230,204,148,0.7)" stroke-width="1.2"/>
+                <path d="M78 256 L52 280 M342 256 L368 280" stroke="rgba(142,116,56,0.6)" stroke-width="1.2"/>
+                <text x="292" y="256" class="ger-label">马鬃绳</text>
+              </g>
+            </svg>
+            <div class="ger-progress">
+              <span id="ger-count">0 / 6</span>
+              <div class="ger-dots" id="ger-dots">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+
+          <aside class="exp-aside">
+            <h3>按顺序搭起来</h3>
+            <p class="ger-hint" id="ger-hint">先定地基，立起门框。</p>
+            <div class="ger-steps" id="ger-steps">
+              <button type="button" class="ger-step" data-step="khana"><span class="dot"></span>展开墙架</button>
+              <button type="button" class="ger-step" data-step="felt"><span class="dot"></span>覆盖毛毡</button>
+              <button type="button" class="ger-step" data-step="base"><span class="dot"></span>定基与门</button>
+              <button type="button" class="ger-step" data-step="uni"><span class="dot"></span>架起椽木</button>
+              <button type="button" class="ger-step" data-step="ropes"><span class="dot"></span>系紧绳索</button>
+              <button type="button" class="ger-step" data-step="toono"><span class="dot"></span>升起顶圈</button>
+            </div>
+            <button type="button" class="btn" id="ger-reset">重新搭建</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 四季迁徙 -->
+    <section class="section exp-section" id="migration">
+      <div class="container">
+        <div class="exp-intro">
+          <div>
+            <span class="label">体验四 · 生活</span>
+            <h2>跟着畜群走四季</h2>
+          </div>
+          <p class="exp-desc">
+            游牧不是随便走，而是按季节在几块草场之间来回。每一季选一处营地：草够不够、水够不够、风雪大不大，都在你手上。
+          </p>
+        </div>
+
+        <div class="mig">
+          <div class="mig-top">
+            <div class="mig-season">
+              <small>SEASON · 季节</small>
+              <span id="mig-season">春季 · 接羔</span>
+            </div>
+            <div class="mig-track" id="mig-track">
+              <span class="active">春</span><span>夏</span><span>秋</span><span>冬</span>
+            </div>
+          </div>
+
+          <figure class="mig-figure">
+            <img id="mig-img" src="assets/img/camp.jpg" alt="春季营地（艺术再现）">
+            <figcaption>
+              <span id="mig-cap">春季 · 接羔</span>
+              <small id="mig-fact">雪化后母畜产羔，营地靠近水源、避开风口；牲畜经过冬天最瘦，需要嫩草。</small>
+            </figcaption>
+          </figure>
+
+          <div class="mig-bars">
+            <div class="mig-bar">
+              <span class="k">畜群</span>
+              <div class="bar"><i id="mig-herd-bar" style="width:50%"></i></div>
+              <span class="v" id="mig-herd">100</span>
+            </div>
+            <div class="mig-bar">
+              <span class="k">草场</span>
+              <div class="bar"><i id="mig-grass-bar" style="width:70%"></i></div>
+              <span class="v" id="mig-grass">70</span>
+            </div>
+          </div>
+
+          <div class="mig-cards" id="mig-cards"></div>
+          <div class="mig-log" id="mig-log"></div>
+          <div class="mig-foot">
+            <button type="button" class="btn" id="mig-reset">重新走一遍四季</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <nav class="routes" aria-label="选择另一条路">
+          <a class="route-card" href="map.html">
+            <span class="route-kicker">疆域 · 另一条路</span>
+            <strong>回到互动地图</strong>
+            <span class="route-desc">从生活回到空间</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="route-card" href="p08.html">
+            <span class="route-kicker">文明 · 另一条路</span>
+            <strong>可以移动的家</strong>
+            <span class="route-desc">毡帐与迁徙的来历</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="route-card" href="hall.html">
+            <span class="route-kicker">出口 · 回到平面图</span>
+            <strong>继续参观</strong>
+            <span class="route-desc">还有时间厅与结构厅</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div class="container">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">草原帝国 · 数字博物馆</div>
+            <p style="margin:0;max-width:360px;line-height:2;">
+              四个互动都以历史生活方式为底本，数值为演示而简化，不作技术复原。
+            </p>
+          </div>
+          <div class="foot-links">
+            <a href="index.html">返回序厅</a>
+            <a href="hall.html">展厅平面图</a>
+            <a href="knowledge.html">快问快答</a>
+            <a href="map.html">互动疆域</a>
+            <a href="p08.html">毡帐与迁徙</a>
+          </div>
+          <div class="foot-meta">
+            <div>底本 · 格鲁塞《草原帝国》</div>
+            <div>体验 · 骑射 / 围猎 / 毡帐 / 迁徙</div>
+            <div>© <span data-year>2026</span> Steppe Empires</div>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>本展为文化展示项目，非学术出版物。</span>
+          <span>Eurasia · 1206—1368</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/experience.js"></script>
+</body>
+</html>

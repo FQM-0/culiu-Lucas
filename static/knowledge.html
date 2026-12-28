@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快问快答 · 知识厅 · 草原帝国</title>
+  <meta name="description" content="草原帝国数字博物馆知识厅：可搜索的常见问题、十二世纪蒙古高原部族关系网，以及匈奴与蒙古帝国的逐项对照。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/knowledge.css">
+</head>
+<body class="chapter-body">
+  <div class="scroll-progress"></div>
+  <div class="veil" aria-hidden="true"><span>草原帝国</span></div>
+
+  <header class="site-head">
+    <a class="brand" href="index.html">
+      <strong>草原帝国</strong>
+      <span>Steppe Empires</span>
+    </a>
+    <span class="head-note">1206 — 1368</span>
+    <a class="hall-link" href="hall.html">展厅平面图</a>
+  </header>
+
+  <main class="page page--chapter know-page">
+    <header class="page-head">
+      <div class="container">
+        <span class="label">展厅五 · Quick Answers</span>
+        <h1>先回答问题</h1>
+        <p class="sub">
+          参观时最常见的疑问，先给结论，再给一句解释。可以搜索，也可以直接看部族关系网，或把匈奴与蒙古帝国逐项对照。
+        </p>
+        <span class="num">V</span>
+      </div>
+    </header>
+
+    <nav class="know-jump" aria-label="知识页导航">
+      <div class="container know-jump__inner">
+        <a href="#qa"><span>01</span>快问快答</a>
+        <a href="#network"><span>02</span>部族关系网</a>
+        <a href="#compare"><span>03</span>匈奴与蒙古</a>
+      </div>
+    </nav>
+
+    <!-- 01 快问快答 -->
+    <section class="section know-section" id="qa">
+      <div class="container">
+        <div class="know-intro">
+          <div>
+            <span class="label">查询 · Ask</span>
+            <h2>快问快答</h2>
+          </div>
+          <p class="know-desc">输入关键词，例如“匈奴”“驿站”“文字”“宗教”。答案只陈述可查的事实，有争议的地方会说明。</p>
+        </div>
+
+        <div class="qa-bar">
+          <label class="qa-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+            <input id="qa-input" type="search" placeholder="搜索问题、年代或关键词" autocomplete="off" aria-label="搜索问题">
+          </label>
+          <span class="qa-count" id="qa-count">18 条</span>
+        </div>
+
+        <div class="qa-chips" id="qa-chips" aria-label="按类别筛选">
+          <button type="button" class="qa-chip is-active" data-cat="全部">全部</button>
+          <button type="button" class="qa-chip" data-cat="常见误解">常见误解</button>
+          <button type="button" class="qa-chip" data-cat="政权">政权</button>
+          <button type="button" class="qa-chip" data-cat="时间">时间</button>
+          <button type="button" class="qa-chip" data-cat="制度">制度</button>
+          <button type="button" class="qa-chip" data-cat="军事">军事</button>
+          <button type="button" class="qa-chip" data-cat="生活">生活</button>
+          <button type="button" class="qa-chip" data-cat="地理">地理</button>
+        </div>
+
+        <div class="qa-grid" id="qa-grid"></div>
+        <p class="qa-empty" id="qa-empty" hidden>没有匹配的问题。试试“匈奴”“驿站”“文字”或“宗教”。</p>
+      </div>
+    </section>
+
+    <!-- 02 部族关系网 -->
+    <section class="section know-section" id="network">
+      <div class="container">
+        <div class="know-intro">
+          <div>
+            <span class="label">关系 · Tribes</span>
+            <h2>十二世纪的部族关系网</h2>
+          </div>
+          <p class="know-desc">点击部族查看牧地、语言与结局；连线表示世仇、盟约、姻亲或归附。部族位置按大致方位摆放，仅作示意。</p>
+        </div>
+
+        <div class="net-layout">
+          <div class="net-main">
+            <div class="net-toolbar">
+              <div class="net-filters" id="net-filters" aria-label="按关系筛选">
+                <button type="button" class="net-filter is-active" data-rel="all">全部</button>
+                <button type="button" class="net-filter" data-rel="feud">世仇</button>
+                <button type="button" class="net-filter" data-rel="ally">盟约</button>
+                <button type="button" class="net-filter" data-rel="kin">姻亲</button>
+                <button type="button" class="net-filter" data-rel="submit">归附</button>
+              </div>
+              <span class="net-hint">点击节点 · 高亮关系</span>
+            </div>
+
+            <div class="net-stage">
+              <svg class="net-svg" id="net-svg" viewBox="0 0 900 560" role="img" aria-label="十二世纪蒙古高原部族关系网，可点击节点查看详情">
+                <defs>
+                  <radialGradient id="netGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(201,169,97,0.28)"/>
+                    <stop offset="100%" stop-color="rgba(201,169,97,0)"/>
+                  </radialGradient>
+                </defs>
+                <g id="net-rivers" aria-hidden="true"></g>
+                <g id="net-edges" aria-hidden="true"></g>
+                <g id="net-labels" aria-hidden="true"></g>
+                <g id="net-nodes"></g>
+                <g id="net-compass" aria-hidden="true">
+                  <path d="M846 44 L852 66 L846 61 L840 66 Z" fill="rgba(230,204,148,0.7)"/>
+                  <text x="846" y="36" text-anchor="middle" class="net-compass-text">北</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="net-legend">
+              <span><i class="lg-feud"></i>世仇</span>
+              <span><i class="lg-ally"></i>盟约 / 安答</span>
+              <span><i class="lg-kin"></i>姻亲</span>
+              <span><i class="lg-submit"></i>归附 / 依附</span>
+              <span class="lg-note">连线为示意，不对应精确地理</span>
+            </div>
+          </div>
+
+          <aside class="net-panel" id="net-panel" aria-live="polite">
+            <div class="net-panel__head">
+              <span class="net-type" id="net-type">蒙古部</span>
+              <h3 id="net-name">乞颜 · 孛儿只斤</h3>
+              <p class="net-meta" id="net-meta">牧地 · 斡难河与克鲁伦河上游</p>
+            </div>
+            <p class="net-desc" id="net-desc">
+              蒙古部的核心氏族，成吉思汗所属。12 世纪末在草原中部争夺领导权，1206 年统一诸部后成为黄金家族。
+            </p>
+            <div class="net-rel" id="net-rel"></div>
+            <p class="net-source">关系依据《蒙古秘史》《史集》等常见叙述整理，时间断限为 12 世纪末至 1206 年前后。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 对照 -->
+    <section class="section know-section" id="compare">
+      <div class="container">
+        <div class="know-intro">
+          <div>
+            <span class="label">对照 · Compare</span>
+            <h2>匈奴与蒙古帝国</h2>
+          </div>
+          <p class="know-desc">两者相隔约一千年，常被混为一谈。逐项对照比记年号更有用：政治结构、军事、文字与结局都不同。</p>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">维度</th>
+                <th scope="col"><span>匈奴</span><small>前 3 世纪 — 公元 1 世纪</small></th>
+                <th scope="col"><span>蒙古帝国</span><small>1206 — 1368</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">政治结构</th>
+                <td>单于之下设左右贤王、左右谷蠡王等，部落贵族世袭，联盟色彩强</td>
+                <td>大汗—千户—怯薛，黄金家族分封，军政合一的编制</td>
+              </tr>
+              <tr>
+                <th scope="row">军事组织</th>
+                <td>以骑兵机动与骑射为主，按部落征发</td>
+                <td>十进制编组与怯薛护卫军，吸收攻城技术与各地工匠</td>
+              </tr>
+              <tr>
+                <th scope="row">文字</th>
+                <td>未留下自创文字，汉文史料记其“刻木为信”</td>
+                <td>1204 年后使用回鹘式蒙古文；元朝又行八思巴字</td>
+              </tr>
+              <tr>
+                <th scope="row">宗教</th>
+                <td>祭天、祭祖与萨满传统</td>
+                <td>长生天与萨满传统；境内佛教、伊斯兰教、基督教、道教并存</td>
+              </tr>
+              <tr>
+                <th scope="row">经济</th>
+                <td>畜牧与狩猎，兼有边地互市、和亲与掠夺</td>
+                <td>畜牧、商税、农业区赋税与驿路贸易并行</td>
+              </tr>
+              <tr>
+                <th scope="row">与中原王朝</th>
+                <td>与汉朝和亲、互市，也长期交战</td>
+                <td>灭西夏、金与南宋，建立元朝</td>
+              </tr>
+              <tr>
+                <th scope="row">结局</th>
+                <td>公元 48 年分裂为南北匈奴，北匈奴西迁，南匈奴内附</td>
+                <td>1260 年后实际分裂为诸汗国；1368 年元朝退出大都</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmp-note">说明：匈奴是多个部族的联盟，内部语言与族属并不单一；本表比较的是政治体的常见特征，个体差异从略。</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <nav class="routes" aria-label="选择另一条路">
+          <a class="route-card" href="experience.html">
+            <span class="route-kicker">体验 · 动手</span>
+            <strong>上手草原</strong>
+            <span class="route-desc">骑射、围猎、搭毡帐</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="route-card" href="map.html">
+            <span class="route-kicker">疆域 · 空间</span>
+            <strong>互动疆域</strong>
+            <span class="route-desc">把这些名字放回地图</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="route-card" href="p02.html">
+            <span class="route-kicker">时间 · 纵深</span>
+            <strong>三千年，三次浪潮</strong>
+            <span class="route-desc">匈奴、突厥与蒙古先后登场</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div class="container">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">草原帝国 · 数字博物馆</div>
+            <p style="margin:0;max-width:360px;line-height:2;">
+              答案为常见史实的简要表述，年代与数字采用通行说法；学术争议处已标注。
+            </p>
+          </div>
+          <div class="foot-links">
+            <a href="index.html">返回序厅</a>
+            <a href="hall.html">展厅平面图</a>
+            <a href="experience.html">体验厅</a>
+            <a href="map.html">互动疆域</a>
+          </div>
+          <div class="foot-meta">
+            <div>底本 · 格鲁塞《草原帝国》</div>
+            <div>参考 · 《蒙古秘史》《史集》</div>
+            <div>© <span data-year>2026</span> Steppe Empires</div>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>本展为文化展示项目，非学术出版物。</span>
+          <span>Eurasia · 1206—1368</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/knowledge.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>互动疆域 · 草原帝国</title>
+  <meta name="description" content="基于真实地理底图的蒙古帝国疆域互动地图，以格鲁塞《草原帝国》为叙事底本。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="scroll-progress"></div>
+  <div class="veil" aria-hidden="true"><span>草原帝国</span></div>
+
+  <header class="site-head">
+    <a class="brand" href="index.html">
+      <strong>草原帝国</strong>
+      <span>Steppe Empires</span>
+    </a>
+    <span class="head-note">1206 — 1368</span>
+    <button class="menu-toggle" aria-label="打开菜单" aria-expanded="false"><span></span></button>
+  </header>
+
+  <main class="page map-page">
+    <header class="page-head">
+      <div class="container">
+        <span class="label">展厅二 · The Map</span>
+        <h1>互动疆域</h1>
+        <p class="sub">
+          底图为真实国界与海岸线，历史疆域按经纬度叠加。拖动时间轴观看扩张次序，点击疆域或城市读取它的时间与故事。
+        </p>
+        <span class="num">II</span>
+      </div>
+    </header>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="map-intro">
+          <div class="map-toolbar">
+            <div class="year-readout">
+              <small>YEAR · 年代</small>
+              <span id="year">1206</span>
+            </div>
+            <div class="slider-wrap">
+              <input class="year-range" id="year-range" type="range" min="1206" max="1279" step="1" value="1206" aria-label="选择年代">
+              <div class="range-scale">
+                <span>1206</span><span>1219</span><span>1241</span><span>1258</span><span>1279</span>
+              </div>
+            </div>
+            <button class="play-btn" id="play" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+              <span>播放征服进程</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div>
+            <div class="map-stage">
+              <svg class="map-svg" viewBox="0 0 1000 620" role="img" aria-label="蒙古帝国疆域互动地图，叠加于真实地理底图之上">
+                <defs>
+                  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                  <clipPath id="landClip" clipPathUnits="userSpaceOnUse"></clipPath>
+                </defs>
+                <g id="map-viewport">
+                  <g id="graticule" aria-hidden="true"></g>
+                  <g id="basemap"></g>
+                  <g id="regions" clip-path="url(#landClip)"></g>
+                  <g id="borders" aria-hidden="true"></g>
+                  <g id="water-mask" aria-hidden="true"></g>
+                  <g id="region-labels" aria-hidden="true"></g>
+                  <g id="campaigns" aria-hidden="true"></g>
+                  <g id="campaign-labels" aria-hidden="true"></g>
+                  <g id="sea-labels" aria-hidden="true"></g>
+                  <g id="cities"></g>
+                </g>
+                <text id="map-loading" x="500" y="316" text-anchor="middle" fill="rgba(236,230,215,0.35)" font-size="11" letter-spacing="4">LOADING MAP</text>
+              </svg>
+              <div class="map-zoom" aria-label="地图缩放">
+                <button type="button" data-zoom="in" aria-label="放大">+</button>
+                <button type="button" data-zoom="out" aria-label="缩小">−</button>
+                <button type="button" data-zoom="reset" aria-label="重置视图">⟲</button>
+              </div>
+            </div>
+
+            <div class="map-legend">
+              <span class="lg-conquered"><i></i>已纳入帝国</span>
+              <span class="lg-future"><i></i>尚未征服</span>
+              <span class="lg-city"><i></i>可点击城市</span>
+              <span>虚线 · 进军方向</span>
+              <span>滚轮缩放 · 拖拽平移</span>
+              <span>底图 · Natural Earth 1:50m</span>
+            </div>
+            <p class="map-note">
+              底图为现代国界与海岸线（Natural Earth 1:50m），仅用于地理定位；历史疆域按《草原帝国》的叙述绘制，并裁切至陆地范围。里海、黑海、咸海等水域按现代轮廓呈现，历史边界为示意，不作精确测绘。
+            </p>
+          </div>
+
+          <aside class="map-panel reveal">
+            <div class="panel-scroll">
+              <div class="panel-media" id="panel-media" data-latin="MONGOLIAN PLATEAU">
+                <img id="panel-img" src="assets/img/hero.jpg" alt="蒙古高原">
+              </div>
+              <div class="panel-body">
+                <div class="p-years" id="panel-years">1206 · 帝国起点</div>
+                <h3 id="panel-title">蒙古高原</h3>
+                <p id="panel-text">
+                  斡难河、克鲁伦河与杭爱山之间的草原，是蒙古诸部的故乡。1206 年的忽里台之后，这里成为帝国的政治核心；哈拉和林在 1235 年后逐渐建成为都城。格鲁塞将这一过程视为草原帝国漫长链条上的最后一环。
+                </p>
+                <div class="panel-stats" id="panel-stats">
+                  <div><div class="k">统一年代</div><div class="v">1206</div></div>
+                  <div><div class="k">核心城市</div><div class="v">哈拉和林</div></div>
+                </div>
+                <div class="milestone" id="milestone">
+                  <strong>1206 · 建国</strong><br>成吉思汗统一草原诸部，建立大蒙古国。
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <nav class="routes" aria-label="选择另一条路">
+          <a class="route-card" href="p08.html">
+            <span class="route-kicker">文明 · 另一条路</span>
+            <strong>毡帐与迁徙</strong>
+            <span class="route-desc">从空间回到日常生活</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="route-card" href="p11.html">
+            <span class="route-kicker">结构 · 换一条路</span>
+            <strong>四大汗国</strong>
+            <span class="route-desc">看帝国如何分治</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="route-card" href="p07.html">
+            <span class="route-kicker">时间线 · 相关展厅</span>
+            <strong>回到大元</strong>
+            <span class="route-desc">1279 的中国本部</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="quote-band reveal">
+      <div class="container">
+        <blockquote>草原的历史，<br>是一部不断重来的远征史。</blockquote>
+        <cite>以《草原帝国》为底本 · 展厅二</cite>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div class="container">
+        <div class="foot-grid">
+          <div>
+            <div class="foot-brand">草原帝国 · 数字博物馆</div>
+            <p style="margin:0;max-width:360px;line-height:2;">
+              点击地图，时间轴会告诉你它何时进入帝国；拖动滑杆，疆域会重新排列。
+            </p>
+          </div>
+          <div class="foot-links">
+            <a href="index.html">返回序厅</a>
+            <a href="hall.html">展厅平面图</a>
+            <a href="p07.html">大元 · 1279</a>
+            <a href="p08.html">毡帐与迁徙</a>
+          </div>
+          <div class="foot-meta">
+            <div>底本 · 格鲁塞《草原帝国》</div>
+            <div>地图 · Natural Earth</div>
+            <div>© <span data-year>2026</span> Steppe Empires</div>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>本展为文化展示项目，非学术出版物。</span>
+          <span>Eurasia · 1206—1368</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/map.js"></script>
+</body>
+</html>
